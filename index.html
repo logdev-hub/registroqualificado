@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Registros Qualificados | Recurso Interativo</title>
+  <title>Registros Qualificados | Guia Interativo</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,12 +17,18 @@
       --senac-light: #F5F8FC;
       --senac-dark: #1F2937;
       --senac-muted: #64748B;
+      --senac-green: #0F766E;
+      --senac-red: #B42318;
       --card-border: rgba(0, 74, 141, 0.12);
       --shadow-soft: 0 18px 45px rgba(0, 74, 141, 0.12);
     }
 
     * {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -37,12 +43,17 @@
 
     h1, h2, h3, h4, h5, h6, .navbar-brand {
       font-family: "Montserrat", system-ui, sans-serif;
+      letter-spacing: 0;
     }
 
     .topbar {
       background: linear-gradient(90deg, var(--senac-blue), var(--senac-blue-2));
       color: #fff;
       border-bottom: 5px solid var(--senac-orange);
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+      box-shadow: 0 12px 30px rgba(0, 74, 141, 0.16);
     }
 
     .brand-badge {
@@ -52,6 +63,29 @@
       padding: .45rem .85rem;
       font-weight: 700;
       letter-spacing: .02em;
+      white-space: nowrap;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    .top-nav a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: .9rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: .45rem .7rem;
+    }
+
+    .top-nav a:hover,
+    .top-nav a:focus {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.13);
     }
 
     .hero {
@@ -88,7 +122,8 @@
       margin-top: .6rem;
     }
 
-    .pill {
+    .pill,
+    .mini-pill {
       display: inline-flex;
       align-items: center;
       gap: .45rem;
@@ -96,26 +131,46 @@
       background: rgba(0, 74, 141, 0.08);
       border: 1px solid rgba(0, 74, 141, 0.12);
       border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .pill {
       padding: .4rem .75rem;
       font-size: .92rem;
-      font-weight: 700;
+    }
+
+    .mini-pill {
+      padding: .28rem .6rem;
+      font-size: .8rem;
+    }
+
+    .mini-pill.orange {
+      color: #7A3B00;
+      background: rgba(247, 148, 29, 0.14);
+      border-color: rgba(247, 148, 29, 0.25);
     }
 
     .info-card,
     .copy-card,
-    .example-box {
+    .example-box,
+    .registry-card,
+    .summary-card {
       background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--card-border);
       border-radius: 1.4rem;
       box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
     }
 
-    .info-card {
+    .info-card,
+    .registry-card,
+    .summary-card {
       height: 100%;
       transition: transform .2s ease, box-shadow .2s ease;
     }
 
-    .info-card:hover {
+    .info-card:hover,
+    .registry-card:hover,
+    .summary-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 18px 38px rgba(0, 74, 141, 0.13);
     }
@@ -128,11 +183,12 @@
       border-radius: 50%;
       background: rgba(247, 148, 29, 0.18);
       color: var(--senac-blue);
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       margin-bottom: 1rem;
     }
 
-    .check-list {
+    .check-list,
+    .plain-list {
       list-style: none;
       padding-left: 0;
       margin-bottom: 0;
@@ -148,7 +204,7 @@
       content: "✓";
       position: absolute;
       left: 0;
-      top: 0;
+      top: .1rem;
       width: 1.35rem;
       height: 1.35rem;
       display: inline-grid;
@@ -160,12 +216,65 @@
       font-size: .75rem;
     }
 
-    .quote-box {
+    .plain-list li {
+      border-bottom: 1px solid rgba(0, 74, 141, 0.09);
+      padding: .65rem 0;
+    }
+
+    .plain-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .quote-box,
+    .formula-box,
+    .attention-box {
       border-left: 5px solid var(--senac-orange);
       background: #fff8ef;
       border-radius: 1rem;
       padding: 1.25rem;
       color: #3f3f46;
+    }
+
+    .formula-box {
+      background: #F8FBFF;
+      border-left-color: var(--senac-blue);
+    }
+
+    .attention-box {
+      background: #FFF7ED;
+    }
+
+    .field-table {
+      margin-bottom: 0;
+      overflow: hidden;
+      border-radius: 1rem;
+    }
+
+    .field-table th {
+      color: var(--senac-blue);
+      width: 34%;
+      font-weight: 800;
+      background: rgba(0, 74, 141, 0.06);
+    }
+
+    .registry-anchor {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .registry-anchor:hover .registry-card h3,
+    .registry-anchor:focus .registry-card h3 {
+      color: var(--senac-orange);
+    }
+
+    .registry-header {
+      border-bottom: 1px solid rgba(0, 74, 141, 0.11);
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+    }
+
+    .copy-card textarea.form-control {
+      min-height: 330px;
     }
 
     textarea.form-control {
@@ -174,9 +283,14 @@
       border-color: rgba(0, 74, 141, 0.18);
       background: #fbfdff;
       font-family: Consolas, "Courier New", monospace;
-      font-size: .92rem;
+      font-size: .9rem;
       line-height: 1.55;
       resize: vertical;
+    }
+
+    textarea.package-text {
+      min-height: 150px;
+      max-height: 230px;
     }
 
     textarea.form-control:focus {
@@ -220,7 +334,8 @@
     .copy-status {
       min-height: 1.6rem;
       color: var(--senac-blue);
-      font-weight: 700;
+      font-weight: 800;
+      font-size: .94rem;
     }
 
     .step-number {
@@ -261,32 +376,67 @@
       border: 0;
     }
 
+    .divider-soft {
+      height: 1px;
+      background: rgba(0, 74, 141, 0.12);
+      margin: 1.25rem 0;
+    }
+
+    @media (max-width: 991.98px) {
+      .topbar {
+        position: relative;
+      }
+    }
+
     @media (max-width: 767.98px) {
       .hero {
         padding: 2.5rem 0 1.5rem;
       }
 
-      .hero-card {
-        border-radius: 1.4rem;
+      .hero-card,
+      .info-card,
+      .copy-card,
+      .example-box,
+      .registry-card,
+      .summary-card {
+        border-radius: 1.1rem;
       }
 
       h1.display-5 {
         font-size: 2rem;
       }
 
-      textarea.form-control {
+      textarea.form-control,
+      .copy-card textarea.form-control {
         min-height: 340px;
+      }
+
+      textarea.package-text {
+        min-height: 220px;
+      }
+
+      .floating-help {
+        right: .75rem;
+        bottom: .75rem;
       }
     }
   </style>
 </head>
 <body>
   <nav class="topbar py-3">
-    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
-      <a class="navbar-brand text-white fw-bold mb-0 text-decoration-none" href="#topo" aria-label="Ir para o topo">
-        🧾 Registros Qualificados
-      </a>
-      <span class="brand-badge">Senac • Documentação Pedagógica</span>
+    <div class="container d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 w-100 w-lg-auto">
+        <a class="navbar-brand text-white fw-bold mb-0 text-decoration-none" href="#topo" aria-label="Ir para o topo">
+          🧾 Registros Qualificados
+        </a>
+        <span class="brand-badge">Senac • Documentação Pedagógica</span>
+      </div>
+      <div class="top-nav" aria-label="Navegação principal">
+        <a href="#fundamentos">Fundamentos</a>
+        <a href="#mapa">Tipos</a>
+        <a href="#biblioteca">Prompts</a>
+        <a href="#uso">Uso</a>
+      </div>
     </div>
   </nav>
 
@@ -296,22 +446,24 @@
         <div class="hero-card p-4 p-lg-5">
           <div class="row align-items-center g-4">
             <div class="col-lg-8">
-              <span class="pill mb-3">📌 Recurso de apoio docente</span>
-              <h1 class="display-5 fw-bold section-title mb-3">Registros diários mais claros, pedagógicos e profissionais</h1>
+              <span class="pill mb-3">📌 Recurso de apoio docente baseado no material "Tempo, Espaço e Formas de Registros"</span>
+              <h1 class="display-5 fw-bold section-title mb-3">Guia profissional para todos os registros qualificados</h1>
               <p class="lead mb-4">
-                Este material transforma orientações de registro em uma ferramenta prática para uso com IA, ajudando o docente a produzir textos objetivos, consistentes e alinhados à intencionalidade pedagógica da aula.
+                Uma página interativa para transformar situações do diário de classe em registros claros, objetivos, fidedignos e pedagogicamente consistentes. Cada situação traz síntese, fórmula de escrita, cuidados, prompt para IA e input de teste.
               </p>
               <div class="d-flex flex-wrap gap-2">
-                <a href="#copiar" class="btn btn-senac">🚀 Ir para os textos de copiar</a>
-                <a href="#modelo" class="btn btn-outline-senac">📚 Ver explicação didática</a>
+                <a href="#biblioteca" class="btn btn-senac">🚀 Ir para prompts e inputs</a>
+                <a href="#mapa" class="btn btn-outline-senac">📚 Ver tipos de registro</a>
               </div>
             </div>
             <div class="col-lg-4">
               <div class="example-box p-4">
-                <h2 class="h5 fw-bold section-title">Origem do recurso</h2>
-                <p class="mb-0">
-                  Material baseado em um e-mail de alinhamento entre o <strong>Técnico Leonardo (TI)</strong> e os docentes da área, em <strong>fev/2026</strong>, com foco na qualificação dos registros em diário de classe.
-                </p>
+                <h2 class="h5 fw-bold section-title">Abrangência do guia</h2>
+                <ul class="plain-list mt-3">
+                  <li><strong>6 situações</strong> de registro mapeadas no PDF.</li>
+                  <li><strong>12 textos copiáveis</strong>: prompt e input para cada situação.</li>
+                  <li><strong>Critérios pedagógicos</strong> para diferenciar aula, feedback, recuperação e observação docente.</li>
+                </ul>
               </div>
             </div>
           </div>
@@ -319,33 +471,36 @@
       </div>
     </section>
 
-    <section id="modelo" class="py-4 py-lg-5">
+    <section id="fundamentos" class="py-4 py-lg-5">
       <div class="container">
         <div class="mb-4">
-          <h2 class="section-title mb-0">📚 Por que qualificar os registros?</h2>
+          <h2 class="section-title mb-0">📚 Fundamentos do registro qualificado</h2>
           <div class="accent-line"></div>
+          <p class="mt-3 small-muted mb-0">
+            O diário de classe não é apenas um campo administrativo: ele registra o processo de ensino e aprendizagem, resguarda a memória formativa do estudante e dá visibilidade às decisões pedagógicas do docente.
+          </p>
         </div>
 
         <div class="row g-4 mb-4">
           <div class="col-md-4">
             <div class="info-card p-4">
               <div class="icon-circle">🎯</div>
-              <h3 class="h5 fw-bold">Mostra intenção pedagógica</h3>
-              <p class="mb-0">O registro evidencia o objetivo da aula, as competências trabalhadas e a relação entre planejamento, execução e aprendizagem.</p>
+              <h3 class="h5 fw-bold">Intencionalidade</h3>
+              <p class="mb-0">Explicita objetivo, competência ou indicador trabalhado, evitando registros genéricos que não mostram o caminho da aprendizagem.</p>
             </div>
           </div>
           <div class="col-md-4">
             <div class="info-card p-4">
               <div class="icon-circle">🧰</div>
-              <h3 class="h5 fw-bold">Documenta estratégias e recursos</h3>
-              <p class="mb-0">Descreve metodologias, ferramentas, dinâmicas, tecnologias, materiais e formas de mediação utilizadas pelo docente.</p>
+              <h3 class="h5 fw-bold">Evidência pedagógica</h3>
+              <p class="mb-0">Mostra estratégias, recursos, ações dos estudantes, devolutivas, recuperações e encaminhamentos realizados durante o processo.</p>
             </div>
           </div>
           <div class="col-md-4">
             <div class="info-card p-4">
               <div class="icon-circle">🛡️</div>
-              <h3 class="h5 fw-bold">Gera respaldo formal</h3>
-              <p class="mb-0">Funciona como documento oficial do trabalho realizado, trazendo segurança, transparência e clareza sobre a aula desenvolvida.</p>
+              <h3 class="h5 fw-bold">Conformidade</h3>
+              <p class="mb-0">Mantém o registro atualizado, claro, objetivo e fidedigno ao processo educativo, com valor pedagógico, administrativo e legal.</p>
             </div>
           </div>
         </div>
@@ -353,122 +508,650 @@
         <div class="row g-4 align-items-stretch">
           <div class="col-lg-6">
             <div class="info-card p-4 h-100">
-              <h3 class="h4 fw-bold section-title">✅ O que precisa aparecer no registro?</h3>
-              <p class="small-muted">Um registro qualificado deve evitar generalidades e descrever, com objetividade, o que realmente aconteceu na aula.</p>
+              <h3 class="h4 fw-bold section-title">✅ O que precisa aparecer?</h3>
+              <p class="small-muted">Um registro qualificado não precisa ser longo; precisa mostrar, com precisão, o que aconteceu e por que isso importa para a aprendizagem.</p>
               <ul class="check-list mt-3">
-                <li>Objetivo da aula ou situação de aprendizagem.</li>
-                <li>Estratégias e metodologias utilizadas pelo docente.</li>
-                <li>Recursos, ferramentas e materiais aplicados.</li>
-                <li>Dinâmicas, práticas, pesquisas, jogos ou atividades realizadas.</li>
-                <li>Forma de participação dos alunos e evidências de aprendizagem.</li>
+                <li>Competência, indicador, objetivo ou situação pedagógica relacionada.</li>
+                <li>Estratégias, recursos, metodologias e mediações utilizadas.</li>
+                <li>Ação dos estudantes que evidencie conhecimentos, habilidades, atitudes e valores.</li>
+                <li>Fatos objetivos, impactos pedagógicos e encaminhamentos, quando houver.</li>
+                <li>Devolutivas, ações de recuperação e observações docentes pertinentes ao percurso formativo.</li>
               </ul>
             </div>
           </div>
           <div class="col-lg-6">
             <div class="info-card p-4 h-100">
-              <h3 class="h4 fw-bold section-title">📝 Exemplo comentado</h3>
-              <div class="quote-box mt-3">
-                <p class="mb-0">
-                  “Objetivo: Identificar os principais componentes de hardware e suas respectivas funções. Brainstorm e debate: Por meio do Padlet foi realizado um levantamento dos conhecimentos prévios acerca dos principais componentes de hardware do computador. Exposição dialogada: com o computador desmontado os alunos identificaram cada um dos componentes. Pesquisa: em grupos, pesquisaram as principais funções de cada um deles. Jogo: a partir da ferramenta Kahoot, os grupos responderam 20 perguntas relacionadas ao objetivo da aula.” <strong>Técnico em Informática.</strong>
-                </p>
+              <h3 class="h4 fw-bold section-title">🧭 Como escolher o campo correto?</h3>
+              <div class="table-responsive mt-3">
+                <table class="table field-table align-middle">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Registro da aula</th>
+                      <td>Quando a ação descreve a aula, competência, estratégia e participação da turma.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Recuperação</th>
+                      <td>Quando há intervenção pedagógica para apoiar dificuldade de aprendizagem.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Feedback</th>
+                      <td>Quando há devolutiva orientadora sobre desempenho, aprendizagem e postura profissional.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Observação docente</th>
+                      <td>Quando há ação complementar ou informação relevante que precisa constar no histórico pedagógico.</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-              <p class="mt-3 mb-0">
-                O exemplo demonstra a intenção da aula, as estratégias aplicadas, os recursos utilizados e a participação dos estudantes. Por isso, é mais consistente do que frases genéricas como “foi dada continuidade ao conteúdo”.
-              </p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="copiar" class="py-4 py-lg-5">
+    <section id="mapa" class="py-4 py-lg-5">
       <div class="container">
         <div class="mb-4">
-          <h2 class="section-title mb-0">🤖 Textos prontos para copiar e colar em uma IA</h2>
+          <h2 class="section-title mb-0">🗂️ Tipos de registros qualificados</h2>
           <div class="accent-line"></div>
-          <p class="mt-3 small-muted mb-0">Use os botões abaixo para copiar o prompt, o exemplo de preenchimento ou o pacote completo para enviar diretamente a uma ferramenta de IA.</p>
+          <p class="mt-3 small-muted mb-0">Use este mapa como atalho para a situação que você precisa registrar.</p>
         </div>
 
         <div class="row g-4">
-          <div class="col-lg-6">
-            <div class="copy-card p-4 h-100">
-              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-                <div>
-                  <h3 class="h4 fw-bold section-title mb-1">1️⃣ Prompt principal</h3>
-                  <p class="small-muted mb-0">Cole este texto primeiro na IA.</p>
-                </div>
-                <button class="btn btn-senac btn-copy" data-target="promptText">📋 Copiar prompt</button>
+          <div class="col-md-6 col-xl-4">
+            <a class="registry-anchor" href="#registro-aula">
+              <div class="registry-card p-4">
+                <span class="mini-pill orange mb-3">Registro 01</span>
+                <h3 class="h5 fw-bold section-title">Aula e desenvolvimento de competência</h3>
+                <p class="mb-0">Mostra competência ou indicador, estratégia pedagógica, recursos e evidências de aprendizagem da turma.</p>
               </div>
-              <textarea id="promptText" class="form-control" aria-label="Prompt principal">Atue como um especialista em registros pedagógicos, documentação docente e educação profissional.
-
-Sua tarefa é transformar as informações que eu inserir em tópicos sobre uma aula ou situação de aprendizagem em um registro diário qualificado, claro, profissional e pedagogicamente consistente.
-
-O registro deve evidenciar a intencionalidade pedagógica da aula, descrevendo o objetivo trabalhado, as estratégias metodológicas utilizadas, os recursos e ferramentas aplicadas, as dinâmicas realizadas e a forma de participação dos alunos. O texto deve demonstrar que a aula foi planejada, executada com propósito e relacionada ao desenvolvimento de competências, conhecimentos, habilidades, atitudes e valores.
-
-Use linguagem formal, objetiva e pedagógica, adequada para registro em diário de classe ou sistema acadêmico. Evite frases genéricas como “foi dada continuidade ao conteúdo” ou “os alunos realizaram atividades”. Em vez disso, descreva com clareza o que foi feito, como foi feito, com quais recursos e qual foi o envolvimento dos estudantes.
-
-A partir dos tópicos abaixo, elabore um registro em até 2 parágrafos, com texto corrido, profissional e bem estruturado.
-
-Informações da aula/situação de aprendizagem:
-- Curso:
-- Unidade Curricular:
-- Tema/conteúdo trabalhado:
-- Objetivo da aula:
-- Competência ou indicador relacionado:
-- Estratégias/metodologias utilizadas:
-- Recursos e ferramentas aplicadas:
-- Dinâmicas ou atividades realizadas:
-- Forma de participação dos alunos:
-- Evidências de aprendizagem observadas:
-- Encaminhamentos ou continuidade da próxima aula:
-
-Gere apenas o registro final, sem comentários adicionais.</textarea>
-              <div class="copy-status mt-2" id="status-promptText" aria-live="polite"></div>
-            </div>
+            </a>
           </div>
-
-          <div class="col-lg-6">
-            <div class="copy-card p-4 h-100">
-              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-                <div>
-                  <h3 class="h4 fw-bold section-title mb-1">2️⃣ Exemplo de input</h3>
-                  <p class="small-muted mb-0">Depois, cole os dados da aula ou use este exemplo para testar.</p>
-                </div>
-                <button class="btn btn-senac btn-copy" data-target="inputText">📋 Copiar exemplo</button>
+          <div class="col-md-6 col-xl-4">
+            <a class="registry-anchor" href="#registro-ajuste">
+              <div class="registry-card p-4">
+                <span class="mini-pill orange mb-3">Registro 02</span>
+                <h3 class="h5 fw-bold section-title">Ajuste pedagógico da turma</h3>
+                <p class="mb-0">Documenta fato coletivo, impacto pedagógico e ação adotada ou encaminhamento para continuidade.</p>
               </div>
-              <textarea id="inputText" class="form-control" aria-label="Exemplo de input">Curso: Técnico em Logística
-Unidade Curricular: Gestão de Estoques
-Tema/conteúdo trabalhado: Curva ABC
-Objetivo da aula: Compreender a classificação dos itens de estoque por relevância financeira
-Estratégias/metodologias utilizadas: exposição dialogada, análise de planilha e atividade em grupo
-Recursos e ferramentas aplicadas: Excel, projetor e base de dados simulada
-Dinâmicas ou atividades realizadas: os alunos classificaram produtos em A, B e C
-Forma de participação dos alunos: análise em grupos e socialização dos resultados
-Evidências de aprendizagem observadas: identificação correta dos itens prioritários
-Encaminhamentos ou continuidade da próxima aula: aplicação da Curva ABC em decisões de compras</textarea>
-              <div class="copy-status mt-2" id="status-inputText" aria-live="polite"></div>
-            </div>
+            </a>
           </div>
-        </div>
-
-        <div class="copy-card p-4 mt-4">
-          <div class="row g-4 align-items-center">
-            <div class="col-lg-7">
-              <h3 class="h4 fw-bold section-title">📦 Pacote completo para IA</h3>
-              <p class="mb-0 small-muted">Este botão copia o prompt e o exemplo juntos, facilitando o envio em uma única mensagem.</p>
-            </div>
-            <div class="col-lg-5 d-grid d-sm-flex justify-content-lg-end gap-2">
-              <button class="btn btn-senac" id="copyAllBtn">🤖 Copiar pacote completo</button>
-              <button class="btn btn-outline-senac" id="selectAllBtn">🖱️ Selecionar pacote</button>
-            </div>
+          <div class="col-md-6 col-xl-4">
+            <a class="registry-anchor" href="#registro-individual">
+              <div class="registry-card p-4">
+                <span class="mini-pill orange mb-3">Registro 03</span>
+                <h3 class="h5 fw-bold section-title">Situação individual do estudante</h3>
+                <p class="mb-0">Registra fatos, conversas ou ações relevantes que impactam o percurso escolar do estudante.</p>
+              </div>
+            </a>
           </div>
-          <textarea id="fullText" class="form-control mt-3" aria-label="Pacote completo para IA" readonly></textarea>
-          <div class="copy-status mt-2" id="status-fullText" aria-live="polite"></div>
+          <div class="col-md-6 col-xl-4">
+            <a class="registry-anchor" href="#registro-recuperacao">
+              <div class="registry-card p-4">
+                <span class="mini-pill orange mb-3">Registro 04</span>
+                <h3 class="h5 fw-bold section-title">Ações de recuperação</h3>
+                <p class="mb-0">Evidencia dificuldade identificada, estratégia de apoio adotada e desempenho observado após a intervenção.</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <a class="registry-anchor" href="#registro-feedback">
+              <div class="registry-card p-4">
+                <span class="mini-pill orange mb-3">Registro 05</span>
+                <h3 class="h5 fw-bold section-title">Feedback pedagógico</h3>
+                <p class="mb-0">Formaliza devolutiva sobre desempenho, aprendizagem, pontos positivos e aspectos que demandam atenção.</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <a class="registry-anchor" href="#registro-observacao">
+              <div class="registry-card p-4">
+                <span class="mini-pill orange mb-3">Registro 06</span>
+                <h3 class="h5 fw-bold section-title">Observação docente</h3>
+                <p class="mb-0">Documenta ação pedagógica complementar, medida reparadora, regime especial ou informação relevante.</p>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="py-4 py-lg-5">
+    <section id="biblioteca" class="py-4 py-lg-5">
+      <div class="container">
+        <div class="mb-4">
+          <h2 class="section-title mb-0">🤖 Biblioteca de prompts e inputs de teste</h2>
+          <div class="accent-line"></div>
+          <p class="mt-3 small-muted mb-0">
+            Cada bloco copia o prompt, o input ou o pacote completo. Os inputs são exemplos seguros para teste e podem ser adaptados ao curso, unidade curricular, competência e situação real.
+          </p>
+        </div>
+
+        <article id="registro-aula" class="copy-card p-4 p-lg-5 mb-4">
+          <div class="registry-header">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+              <span class="mini-pill orange">Registro 01</span>
+              <span class="mini-pill">Diário de classe</span>
+            </div>
+            <h3 class="h2 section-title mb-2">Aula e desenvolvimento de competência</h3>
+            <p class="lead mb-0">Use quando o registro precisa narrar a aula realizada, demonstrando a competência ou indicador trabalhado, a estratégia pedagógica, os recursos e a ação dos estudantes.</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <h4 class="h5 fw-bold section-title">Síntese profissional</h4>
+              <p>O registro deve evidenciar que a aula foi planejada e executada com intencionalidade. Ele precisa mostrar a relação entre o objetivo, a competência ou indicador e aquilo que os estudantes realizaram para desenvolver conhecimentos, habilidades, atitudes e valores.</p>
+              <div class="formula-box mt-3">
+                <strong>Fórmula:</strong> desenvolvimento da competência/indicador + aula realizada por meio de estratégias e recursos + ação dos estudantes que evidencia aprendizagem.
+              </div>
+              <div class="attention-box mt-3">
+                <strong>Evite:</strong> "conteúdo dado", "continuação da matéria" ou descrições sem objetivo, sem metodologia e sem participação discente.
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                      <h4 class="h5 fw-bold mb-1">Prompt</h4>
+                      <p class="small-muted mb-0">Cole primeiro na IA.</p>
+                    </div>
+                    <button class="btn btn-senac btn-copy" data-target="prompt-aula">📋 Copiar prompt</button>
+                  </div>
+                  <textarea id="prompt-aula" class="form-control" aria-label="Prompt para registro de aula">Atue como especialista em registros pedagógicos, documentação docente e educação profissional do Senac.
+
+Transforme as informações fornecidas em um registro diário qualificado de aula, com linguagem formal, objetiva e pedagógica, adequado ao Diário de Classe.
+
+O registro deve seguir esta lógica:
+1. Indicar o desenvolvimento da competência, indicador ou objetivo trabalhado.
+2. Descrever como a aula foi realizada, informando estratégias pedagógicas, metodologias e recursos utilizados.
+3. Evidenciar o que os/as estudantes realizaram e como essa ação demonstra aprendizagem, considerando conhecimentos, habilidades, atitudes e valores.
+
+Evite frases genéricas como "foi dada continuidade ao conteúdo" ou "os alunos fizeram atividade". Produza um texto claro, fidedigno e profissional, em até 2 parágrafos.
+
+Dados para elaboração:
+- Curso:
+- Unidade Curricular:
+- Competência ou indicador:
+- Tema/conteúdo:
+- Objetivo da aula:
+- Estratégias/metodologias:
+- Recursos utilizados:
+- Atividades realizadas pelos estudantes:
+- Evidências de aprendizagem observadas:
+- Encaminhamento ou continuidade, se houver:
+
+Gere apenas o registro final.</textarea>
+                  <div class="copy-status mt-2" id="status-prompt-aula" aria-live="polite"></div>
+                </div>
+                <div class="col-12">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                      <h4 class="h5 fw-bold mb-1">Input de teste</h4>
+                      <p class="small-muted mb-0">Exemplo pronto para testar o prompt.</p>
+                    </div>
+                    <button class="btn btn-senac btn-copy" data-target="input-aula">📋 Copiar input</button>
+                  </div>
+                  <textarea id="input-aula" class="form-control" aria-label="Input de teste para registro de aula">Curso: Técnico em Administração
+Unidade Curricular: Organizar rotinas administrativas
+Competência ou indicador: Organizar rotinas administrativas, priorizando demandas e utilizando recursos adequados ao contexto de escritório
+Tema/conteúdo: Rotina administrativa, organização documental e gestão do tempo
+Objetivo da aula: Aplicar procedimentos de organização de documentos, priorização de tarefas e uso de agenda de atividades
+Estratégias/metodologias: Aula prática com simulação de rotina de escritório, exposição dialogada e resolução de situação-problema em grupos
+Recursos utilizados: Computador, calculadora, modelos de documentos, agenda de atividades e laboratório de informática
+Atividades realizadas pelos estudantes: Os grupos organizaram documentos, priorizaram demandas, preencheram agenda de atividades e justificaram as decisões tomadas
+Evidências de aprendizagem observadas: Organização correta dos documentos, definição coerente de prioridades, uso adequado da agenda e postura colaborativa
+Encaminhamento ou continuidade, se houver: Socialização dos resultados e retomada dos critérios de priorização na próxima aula</textarea>
+                  <div class="copy-status mt-2" id="status-input-aula" aria-live="polite"></div>
+                </div>
+                <div class="col-12">
+                  <div class="d-grid d-sm-flex gap-2">
+                    <button class="btn btn-outline-senac btn-package" data-prompt="prompt-aula" data-input="input-aula" data-target="package-aula">🤖 Copiar pacote completo</button>
+                    <button class="btn btn-outline-senac btn-select" data-prompt="prompt-aula" data-input="input-aula" data-target="package-aula">🖱️ Selecionar pacote</button>
+                  </div>
+                  <textarea id="package-aula" class="form-control package-text mt-3" aria-label="Pacote completo para registro de aula" readonly></textarea>
+                  <div class="copy-status mt-2" id="status-package-aula" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="registro-ajuste" class="copy-card p-4 p-lg-5 mb-4">
+          <div class="registry-header">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+              <span class="mini-pill orange">Registro 02</span>
+              <span class="mini-pill">Turma e encaminhamento</span>
+            </div>
+            <h3 class="h2 section-title mb-2">Ajuste pedagógico da turma</h3>
+            <p class="lead mb-0">Use quando algo no andamento da turma exige adaptação, retomada, replanejamento ou encaminhamento pedagógico.</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <h4 class="h5 fw-bold section-title">Síntese profissional</h4>
+              <p>Esse registro documenta uma ocorrência coletiva de forma pedagógica: o que aconteceu, como isso impactou a aprendizagem e qual ação o docente adotou para preservar o percurso formativo da turma.</p>
+              <div class="formula-box mt-3">
+                <strong>Fórmula:</strong> fato objetivo + impacto pedagógico + ação adotada ou encaminhamento.
+              </div>
+              <div class="attention-box mt-3">
+                <strong>Evite:</strong> tom punitivo, exposição desnecessária da turma ou afirmações vagas sem indicar o encaminhamento pedagógico.
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                      <h4 class="h5 fw-bold mb-1">Prompt</h4>
+                      <p class="small-muted mb-0">Para adaptação, atraso coletivo, dificuldade da turma ou replanejamento.</p>
+                    </div>
+                    <button class="btn btn-senac btn-copy" data-target="prompt-ajuste">📋 Copiar prompt</button>
+                  </div>
+                  <textarea id="prompt-ajuste" class="form-control" aria-label="Prompt para ajuste pedagógico da turma">Atue como especialista em registros pedagógicos e documentação docente.
+
+Transforme as informações abaixo em um registro qualificado sobre uma situação coletiva da turma que exigiu ajuste pedagógico, adaptação da estratégia, retomada, replanejamento ou encaminhamento.
+
+O texto deve seguir a lógica:
+1. Fato objetivo observado.
+2. Impacto pedagógico no desenvolvimento da aula, competência ou aprendizagem.
+3. Ação adotada pelo docente ou encaminhamento previsto.
+
+Use linguagem formal, objetiva e pedagógica. Não use tom punitivo, julgamentos ou generalizações. O registro deve demonstrar cuidado com o percurso formativo e com a continuidade da aprendizagem.
+
+Dados para elaboração:
+- Curso:
+- Unidade Curricular:
+- Tema/conteúdo previsto:
+- Fato observado:
+- Impacto pedagógico:
+- Ação adotada durante a aula:
+- Encaminhamento ou replanejamento:
+
+Gere apenas o registro final, em até 2 parágrafos.</textarea>
+                  <div class="copy-status mt-2" id="status-prompt-ajuste" aria-live="polite"></div>
+                </div>
+                <div class="col-12">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                      <h4 class="h5 fw-bold mb-1">Input de teste</h4>
+                      <p class="small-muted mb-0">Exemplo de dificuldade coletiva com cálculo.</p>
+                    </div>
+                    <button class="btn btn-senac btn-copy" data-target="input-ajuste">📋 Copiar input</button>
+                  </div>
+                  <textarea id="input-ajuste" class="form-control" aria-label="Input de teste para ajuste pedagógico da turma">Curso: Técnico em Administração
+Unidade Curricular: Elaborar, organizar e controlar documentos da organização
+Tema/conteúdo previsto: Cálculos orçamentários com porcentagem, multiplicação e subtração
+Fato observado: Durante a atividade prática, a turma apresentou dificuldade na resolução dos cálculos básicos necessários para elaboração do orçamento
+Impacto pedagógico: A dificuldade comprometeu o avanço da atividade prática prevista e indicou necessidade de retomada dos conceitos matemáticos aplicados ao contexto administrativo
+Ação adotada durante a aula: A estratégia foi adaptada, priorizando explicação coletiva, exemplos no quadro e resolução orientada antes da continuidade da prática
+Encaminhamento ou replanejamento: As próximas atividades serão replanejadas com recuperação contínua sobre cálculos aplicados ao orçamento</textarea>
+                  <div class="copy-status mt-2" id="status-input-ajuste" aria-live="polite"></div>
+                </div>
+                <div class="col-12">
+                  <div class="d-grid d-sm-flex gap-2">
+                    <button class="btn btn-outline-senac btn-package" data-prompt="prompt-ajuste" data-input="input-ajuste" data-target="package-ajuste">🤖 Copiar pacote completo</button>
+                    <button class="btn btn-outline-senac btn-select" data-prompt="prompt-ajuste" data-input="input-ajuste" data-target="package-ajuste">🖱️ Selecionar pacote</button>
+                  </div>
+                  <textarea id="package-ajuste" class="form-control package-text mt-3" aria-label="Pacote completo para ajuste pedagógico" readonly></textarea>
+                  <div class="copy-status mt-2" id="status-package-ajuste" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="registro-individual" class="copy-card p-4 p-lg-5 mb-4">
+          <div class="registry-header">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+              <span class="mini-pill orange">Registro 03</span>
+              <span class="mini-pill">Percurso individual</span>
+            </div>
+            <h3 class="h2 section-title mb-2">Situação individual do estudante</h3>
+            <p class="lead mb-0">Use para fatos, ações realizadas ou conversas importantes que impactam o percurso escolar de um estudante.</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <h4 class="h5 fw-bold section-title">Síntese profissional</h4>
+              <p>O registro individual deve ser objetivo, respeitoso e vinculado ao percurso formativo. Ele documenta fatos observáveis e ações pedagógicas realizadas, sem exposição indevida ou interpretação pessoal.</p>
+              <div class="formula-box mt-3">
+                <strong>Fórmula:</strong> fato objetivo + ação realizada + impacto no percurso, se houver.
+              </div>
+              <div class="attention-box mt-3">
+                <strong>Evite:</strong> diagnósticos, julgamentos, informações íntimas ou comentários que não tenham relação direta com a aprendizagem.
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                      <h4 class="h5 fw-bold mb-1">Prompt</h4>
+                      <p class="small-muted mb-0">Para fatos individuais que impactam aprendizagem, participação ou desenvolvimento.</p>
+                    </div>
+                    <button class="btn btn-senac btn-copy" data-target="prompt-individual">📋 Copiar prompt</button>
+                  </div>
+                  <textarea id="prompt-individual" class="form-control" aria-label="Prompt para registro individual do estudante">Atue como especialista em documentação pedagógica, registros escolares e educação profissional.
+
+Transforme as informações abaixo em um registro individual qualificado sobre a situação de um/a estudante.
+
+O texto deve seguir a lógica:
+1. Fato objetivo observado ou conversa realizada.
+2. Ação pedagógica realizada pelo docente ou pela equipe.
+3. Impacto no percurso escolar ou no desenvolvimento da competência, se houver.
+
+Use linguagem formal, objetiva, respeitosa e pedagógica. Não exponha informações pessoais desnecessárias, não faça julgamentos, não atribua diagnósticos e não registre interpretações subjetivas. Mantenha o foco em fatos observáveis e relação com a aprendizagem.
+
+Dados para elaboração:
+- Identificação do estudante:
+- Curso:
+- Unidade Curricular:
+- Situação/fato observado:
+- Atividade ou competência impactada:
+- Ação realizada ou orientação dada:
+- Impacto pedagógico observado:
+- Encaminhamento, se houver:
+
+Gere apenas o registro final, em até 2 parágrafos.</textarea>
+                  <div class="copy-status mt-2" id="status-prompt-individual" aria-live="polite"></div>
+                </div>
+                <div class="col-12">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                      <h4 class="h5 fw-bold mb-1">Input de teste</h4>
+                      <p class="small-muted mb-0">Exemplo com atraso e impacto em atividade prática.</p>
+                    </div>
+                    <button class="btn btn-senac btn-copy" data-target="input-individual">📋 Copiar input</button>
+                  </div>
+                  <textarea id="input-individual" class="form-control" aria-label="Input de teste para registro individual">Identificação do estudante: Estudante A
+Curso: Técnico em Recursos Humanos
+Unidade Curricular: Auxiliar na elaboração e implementação de ações de clima organizacional
+Situação/fato observado: O estudante chegou atrasado no início da aula
+Atividade ou competência impactada: Pesquisa em grupo sobre clima organizacional, realizada na primeira etapa da aula prática
+Ação realizada ou orientação dada: O estudante foi orientado sobre a importância da pontualidade para participação integral nas atividades colaborativas e recebeu explicação breve sobre a etapa inicial já concluída pelo grupo
+Impacto pedagógico observado: O atraso comprometeu parcialmente sua participação na coleta inicial de dados e na organização das responsabilidades do grupo
+Encaminhamento, se houver: Acompanhar participação nas próximas atividades práticas e reforçar orientações sobre cumprimento de horários</textarea>
+                  <div class="copy-status mt-2" id="status-input-individual" aria-live="polite"></div>
+                </div>
+                <div class="col-12">
+                  <div class="d-grid d-sm-flex gap-2">
+                    <button class="btn btn-outline-senac btn-package" data-prompt="prompt-individual" data-input="input-individual" data-target="package-individual">🤖 Copiar pacote completo</button>
+                    <button class="btn btn-outline-senac btn-select" data-prompt="prompt-individual" data-input="input-individual" data-target="package-individual">🖱️ Selecionar pacote</button>
+                  </div>
+                  <textarea id="package-individual" class="form-control package-text mt-3" aria-label="Pacote completo para registro individual" readonly></textarea>
+                  <div class="copy-status mt-2" id="status-package-individual" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="registro-recuperacao" class="copy-card p-4 p-lg-5 mb-4">
+          <div class="registry-header">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+              <span class="mini-pill orange">Registro 04</span>
+              <span class="mini-pill">Direito de aprender</span>
+            </div>
+            <h3 class="h2 section-title mb-2">Ações de recuperação</h3>
+            <p class="lead mb-0">Use quando o docente adotou estratégias pedagógicas para apoiar estudante com dificuldade de aprendizagem durante o processo formativo.</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <h4 class="h5 fw-bold section-title">Síntese profissional</h4>
+              <p>O registro de recuperação mostra que a dificuldade foi identificada e que houve intervenção pedagógica. Deve indicar a estratégia aplicada e o desempenho observado depois da ação.</p>
+              <div class="formula-box mt-3">
+                <strong>Fórmula:</strong> dificuldade identificada + estratégia adotada + desempenho do estudante.
+              </div>
+              <div class="attention-box mt-3">
+                <strong>Evite:</strong> responsabilizar o estudante sem registrar o apoio oferecido, ou registrar recuperação sem mencionar a dificuldade e a estratégia.
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                      <h4 class="h5 fw-bold mb-1">Prompt</h4>
+                      <p class="small-muted mb-0">Para revisão, plantão, atividade extra, retomada ou acompanhamento.</p>
+                    </div>
+                    <button class="btn btn-senac btn-copy" data-target="prompt-recuperacao">📋 Copiar prompt</button>
+                  </div>
+                  <textarea id="prompt-recuperacao" class="form-control" aria-label="Prompt para ações de recuperação">Atue como especialista em registros pedagógicos, avaliação formativa e educação profissional.
+
+Transforme as informações abaixo em um registro qualificado para o campo de Ações de Recuperação.
+
+O texto deve seguir a lógica:
+1. Dificuldade de aprendizagem identificada.
+2. Estratégia pedagógica adotada pelo docente para apoiar o estudante.
+3. Desempenho, evolução ou necessidade de continuidade observada após a ação.
+
+Use linguagem formal, objetiva, pedagógica e orientada ao direito de aprender. O registro deve evidenciar intervenção docente, acompanhamento e relação com a competência ou atividade. Evite tom de julgamento ou exposição indevida.
+
+Dados para elaboração:
+- Identificação do estudante:
+- Curso:
+- Unidade Curricular:
+- Competência, indicador ou atividade:
+- Dificuldade identificada:
+- Estratégias de recuperação realizadas:
+- Recursos ou atividades complementares:
+- Desempenho observado após a recuperação:
+- Continuidade ou novo encaminhamento, se houver:
+
+Gere apenas o registro final, em até 2 parágrafos.</textarea>
+                  <div class="copy-status mt-2" id="status-prompt-recuperacao" aria-live="polite"></div>
+                </div>
+                <div class="col-12">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                      <h4 class="h5 fw-bold mb-1">Input de teste</h4>
+                      <p class="small-muted mb-0">Exemplo com processo seletivo e retomada orientada.</p>
+                    </div>
+                    <button class="btn btn-senac btn-copy" data-target="input-recuperacao">📋 Copiar input</button>
+                  </div>
+                  <textarea id="input-recuperacao" class="form-control" aria-label="Input de teste para ações de recuperação">Identificação do estudante: Estudante B
+Curso: Técnico em Recursos Humanos
+Unidade Curricular: Apoiar processos de recrutamento e seleção
+Competência, indicador ou atividade: Execução de atividade prática sobre etapas do processo seletivo
+Dificuldade identificada: O estudante apresentou dificuldade para organizar as fases do processo seletivo e relacionar cada etapa aos documentos utilizados pela empresa
+Estratégias de recuperação realizadas: Retomada orientada das fases do processo, leitura dirigida de texto de apoio, plantão de dúvidas no início da aula e atividade extra com estudo de caso
+Recursos ou atividades complementares: Texto sobre processo seletivo, roteiro de análise e exercício prático individual
+Desempenho observado após a recuperação: O estudante apresentou melhora na identificação das etapas e na justificativa dos documentos necessários
+Continuidade ou novo encaminhamento, se houver: Manter acompanhamento na próxima atividade prática de simulação de entrevista</textarea>
+                  <div class="copy-status mt-2" id="status-input-recuperacao" aria-live="polite"></div>
+                </div>
+                <div class="col-12">
+                  <div class="d-grid d-sm-flex gap-2">
+                    <button class="btn btn-outline-senac btn-package" data-prompt="prompt-recuperacao" data-input="input-recuperacao" data-target="package-recuperacao">🤖 Copiar pacote completo</button>
+                    <button class="btn btn-outline-senac btn-select" data-prompt="prompt-recuperacao" data-input="input-recuperacao" data-target="package-recuperacao">🖱️ Selecionar pacote</button>
+                  </div>
+                  <textarea id="package-recuperacao" class="form-control package-text mt-3" aria-label="Pacote completo para ações de recuperação" readonly></textarea>
+                  <div class="copy-status mt-2" id="status-package-recuperacao" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="registro-feedback" class="copy-card p-4 p-lg-5 mb-4">
+          <div class="registry-header">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+              <span class="mini-pill orange">Registro 05</span>
+              <span class="mini-pill">Devolutiva pedagógica</span>
+            </div>
+            <h3 class="h2 section-title mb-2">Feedback pedagógico</h3>
+            <p class="lead mb-0">Use quando o estudante recebeu devolutiva sobre desempenho, aprendizagem, desenvolvimento de competência ou postura profissional no ambiente educativo.</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <h4 class="h5 fw-bold section-title">Síntese profissional</h4>
+              <p>O feedback pedagógico orienta a aprendizagem. Ele registra o que foi devolvido ao estudante, reconhece pontos positivos e aponta aspectos que demandam atenção, mantendo foco no desempenho e na conduta profissional observável.</p>
+              <div class="formula-box mt-3">
+                <strong>Fórmula:</strong> síntese da devolutiva + pontos positivos + pontos que demandam atenção.
+              </div>
+              <div class="attention-box mt-3">
+                <strong>Cuidado:</strong> feedback pedagógico não é investigação da vida pessoal, aconselhamento emocional ou tentativa de resolver sofrimento pessoal.
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                      <h4 class="h5 fw-bold mb-1">Prompt</h4>
+                      <p class="small-muted mb-0">Para devolutivas individuais ou coletivas com finalidade pedagógica.</p>
+                    </div>
+                    <button class="btn btn-senac btn-copy" data-target="prompt-feedback">📋 Copiar prompt</button>
+                  </div>
+                  <textarea id="prompt-feedback" class="form-control" aria-label="Prompt para feedback pedagógico">Atue como especialista em feedback pedagógico, avaliação formativa e educação profissional.
+
+Transforme as informações abaixo em um registro qualificado para o campo de Feedback Pedagógico.
+
+O texto deve seguir a lógica:
+1. Síntese da devolutiva realizada ao estudante.
+2. Pontos positivos observados no desempenho, aprendizagem ou postura profissional.
+3. Pontos que demandam atenção e orientação para continuidade do desenvolvimento.
+
+Use linguagem formal, objetiva, respeitosa e orientadora. O foco deve ser aprendizagem, desenvolvimento de competências e conduta profissional no ambiente educativo. Não faça aconselhamento emocional, investigação da vida pessoal, diagnóstico ou registro terapêutico.
+
+Dados para elaboração:
+- Identificação do estudante:
+- Curso:
+- Unidade Curricular:
+- Atividade, competência ou indicador avaliado:
+- Síntese da devolutiva:
+- Pontos positivos:
+- Pontos que demandam atenção:
+- Orientações dadas ao estudante:
+- Encaminhamento, se houver:
+
+Gere apenas o registro final, em até 2 parágrafos.</textarea>
+                  <div class="copy-status mt-2" id="status-prompt-feedback" aria-live="polite"></div>
+                </div>
+                <div class="col-12">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                      <h4 class="h5 fw-bold mb-1">Input de teste</h4>
+                      <p class="small-muted mb-0">Exemplo com folha de pagamento e cálculos matemáticos.</p>
+                    </div>
+                    <button class="btn btn-senac btn-copy" data-target="input-feedback">📋 Copiar input</button>
+                  </div>
+                  <textarea id="input-feedback" class="form-control" aria-label="Input de teste para feedback pedagógico">Identificação do estudante: Estudante C
+Curso: Técnico em Administração
+Unidade Curricular: Executar rotinas de departamento pessoal
+Atividade, competência ou indicador avaliado: Atividade prática de cálculo de folha de pagamento
+Síntese da devolutiva: Foi realizado feedback individual sobre o desempenho na atividade prática, com retomada dos critérios de cálculo e conferência dos resultados
+Pontos positivos: O estudante demonstrou bom domínio da organização dos dados, preenchimento da planilha e identificação das verbas trabalhistas
+Pontos que demandam atenção: Necessita revisar cálculos de porcentagem e atenção à conferência final dos valores
+Orientações dadas ao estudante: Retomar o material da aula, refazer os exercícios indicados e participar do plantão de dúvidas antes da próxima atividade avaliativa
+Encaminhamento, se houver: Acompanhar evolução na próxima atividade sobre encargos e descontos</textarea>
+                  <div class="copy-status mt-2" id="status-input-feedback" aria-live="polite"></div>
+                </div>
+                <div class="col-12">
+                  <div class="d-grid d-sm-flex gap-2">
+                    <button class="btn btn-outline-senac btn-package" data-prompt="prompt-feedback" data-input="input-feedback" data-target="package-feedback">🤖 Copiar pacote completo</button>
+                    <button class="btn btn-outline-senac btn-select" data-prompt="prompt-feedback" data-input="input-feedback" data-target="package-feedback">🖱️ Selecionar pacote</button>
+                  </div>
+                  <textarea id="package-feedback" class="form-control package-text mt-3" aria-label="Pacote completo para feedback pedagógico" readonly></textarea>
+                  <div class="copy-status mt-2" id="status-package-feedback" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="registro-observacao" class="copy-card p-4 p-lg-5 mb-4">
+          <div class="registry-header">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+              <span class="mini-pill orange">Registro 06</span>
+              <span class="mini-pill">Ação complementar</span>
+            </div>
+            <h3 class="h2 section-title mb-2">Observação docente</h3>
+            <p class="lead mb-0">Use para documentar informações adicionais que interferem no processo de aprendizagem e precisam constar no histórico pedagógico.</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <h4 class="h5 fw-bold section-title">Síntese profissional</h4>
+              <p>A observação docente dá visibilidade a uma ação pedagógica complementar ou informação relevante. Pode envolver regime escolar especial, medida reparadora, atividade complementar ou outro registro extra relacionado à aprendizagem.</p>
+              <div class="formula-box mt-3">
+                <strong>Fórmula:</strong> ação pedagógica realizada + motivo + relação com a aprendizagem.
+              </div>
+              <div class="attention-box mt-3">
+                <strong>Diferencie:</strong> se há devolutiva ao estudante, é feedback; se há intervenção para recuperar aprendizagem, é recuperação; se é ação complementar relevante, é observação docente.
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                      <h4 class="h5 fw-bold mb-1">Prompt</h4>
+                      <p class="small-muted mb-0">Para regime especial, medida reparadora ou ação complementar.</p>
+                    </div>
+                    <button class="btn btn-senac btn-copy" data-target="prompt-observacao">📋 Copiar prompt</button>
+                  </div>
+                  <textarea id="prompt-observacao" class="form-control" aria-label="Prompt para observação docente">Atue como especialista em documentação pedagógica, registros docentes e educação profissional.
+
+Transforme as informações abaixo em um registro qualificado para o campo de Observação Docente.
+
+O texto deve seguir a lógica:
+1. Ação pedagógica complementar realizada ou informação relevante registrada.
+2. Motivo da ação ou contexto objetivo.
+3. Relação com a aprendizagem, percurso formativo ou desenvolvimento da competência.
+
+Use linguagem formal, objetiva, respeitosa e pedagógica. Não trate este campo como registro de aula, feedback ou recuperação, a menos que a observação complemente uma dessas ações. Evite exposição indevida, julgamentos e informações sem relação pedagógica.
+
+Dados para elaboração:
+- Identificação do estudante ou turma:
+- Curso:
+- Unidade Curricular:
+- Tipo de observação: regime especial, medida reparadora, atividade complementar, informação relevante ou outro
+- Contexto objetivo:
+- Ação pedagógica complementar realizada:
+- Relação com a aprendizagem:
+- Prazo, entrega ou encaminhamento:
+
+Gere apenas o registro final, em até 2 parágrafos.</textarea>
+                  <div class="copy-status mt-2" id="status-prompt-observacao" aria-live="polite"></div>
+                </div>
+                <div class="col-12">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                      <h4 class="h5 fw-bold mb-1">Input de teste</h4>
+                      <p class="small-muted mb-0">Exemplo com atividade complementar sobre controle de estoque.</p>
+                    </div>
+                    <button class="btn btn-senac btn-copy" data-target="input-observacao">📋 Copiar input</button>
+                  </div>
+                  <textarea id="input-observacao" class="form-control" aria-label="Input de teste para observação docente">Identificação do estudante ou turma: Estudante D
+Curso: Técnico em Logística
+Unidade Curricular: Controlar e organizar estoques
+Tipo de observação: Atividade complementar
+Contexto objetivo: Foi observada dificuldade pontual na interpretação dos dados do sistema de controle de estoque durante a atividade prática
+Ação pedagógica complementar realizada: O estudante recebeu estudo de caso e leitura orientada sobre controle de estoque, com foco em entradas, saídas, saldo e conferência de informações
+Relação com a aprendizagem: A atividade complementar tem como finalidade apoiar a compreensão dos registros de movimentação e fortalecer o desenvolvimento da competência relacionada à organização e controle de estoques
+Prazo, entrega ou encaminhamento: A atividade deverá ser entregue na próxima aula para análise e orientação docente</textarea>
+                  <div class="copy-status mt-2" id="status-input-observacao" aria-live="polite"></div>
+                </div>
+                <div class="col-12">
+                  <div class="d-grid d-sm-flex gap-2">
+                    <button class="btn btn-outline-senac btn-package" data-prompt="prompt-observacao" data-input="input-observacao" data-target="package-observacao">🤖 Copiar pacote completo</button>
+                    <button class="btn btn-outline-senac btn-select" data-prompt="prompt-observacao" data-input="input-observacao" data-target="package-observacao">🖱️ Selecionar pacote</button>
+                  </div>
+                  <textarea id="package-observacao" class="form-control package-text mt-3" aria-label="Pacote completo para observação docente" readonly></textarea>
+                  <div class="copy-status mt-2" id="status-package-observacao" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="uso" class="py-4 py-lg-5">
       <div class="container">
         <div class="info-card p-4 p-lg-5">
           <h2 class="section-title">🧭 Como utilizar em 3 passos</h2>
@@ -477,20 +1160,43 @@ Encaminhamentos ou continuidade da próxima aula: aplicação da Curva ABC em de
             <div class="col-md-4">
               <div class="d-flex align-items-start">
                 <span class="step-number">1</span>
-                <p class="mb-0"><strong>Copie o prompt</strong> e cole na IA escolhida para definir o comportamento esperado.</p>
+                <p class="mb-0"><strong>Escolha a situação correta</strong> no mapa de registros antes de escrever o texto.</p>
               </div>
             </div>
             <div class="col-md-4">
               <div class="d-flex align-items-start">
                 <span class="step-number">2</span>
-                <p class="mb-0"><strong>Preencha os tópicos da aula</strong> com curso, UC, objetivo, recursos, atividades e evidências.</p>
+                <p class="mb-0"><strong>Copie o pacote completo</strong> do tipo escolhido e substitua o input de teste pelos dados reais.</p>
               </div>
             </div>
             <div class="col-md-4">
               <div class="d-flex align-items-start">
                 <span class="step-number">3</span>
-                <p class="mb-0"><strong>Cole os dados na IA</strong> e revise o texto final antes de registrar no diário ou sistema acadêmico.</p>
+                <p class="mb-0"><strong>Revise antes de registrar</strong>, conferindo objetividade, fidedignidade e vínculo com a aprendizagem.</p>
               </div>
+            </div>
+          </div>
+
+          <div class="divider-soft"></div>
+
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <h3 class="h5 fw-bold section-title">Frases que fragilizam o registro</h3>
+              <ul class="check-list mt-3">
+                <li>"Foi dada continuidade ao conteúdo."</li>
+                <li>"Os alunos realizaram atividades."</li>
+                <li>"A turma estava desinteressada."</li>
+                <li>"O estudante não conseguiu acompanhar."</li>
+              </ul>
+            </div>
+            <div class="col-lg-6">
+              <h3 class="h5 fw-bold section-title">Como substituir com qualidade</h3>
+              <ul class="check-list mt-3">
+                <li>Informe objetivo, competência, estratégia e evidência de aprendizagem.</li>
+                <li>Descreva a atividade, o recurso utilizado e a ação dos estudantes.</li>
+                <li>Registre fato objetivo, impacto pedagógico e encaminhamento.</li>
+                <li>Documente apoio, orientação, recuperação ou ação complementar realizada.</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -511,10 +1217,11 @@ Encaminhamentos ou continuidade da próxima aula: aplicação da Curva ABC em de
         </div>
         <div class="modal-body p-4">
           <ul class="check-list">
-            <li>Troque “foi trabalhado o conteúdo” por uma descrição do objetivo e da ação pedagógica.</li>
-            <li>Informe como os alunos participaram: debate, análise, prática, pesquisa, socialização, produção ou resolução de problema.</li>
-            <li>Inclua recursos utilizados, como planilhas, simuladores, projetor, quadro, laboratório, IA, Padlet, Kahoot ou materiais físicos.</li>
-            <li>Registre evidências observáveis: argumentação, classificação correta, solução apresentada, produto criado ou participação nas etapas.</li>
+            <li>Registre continuamente para permitir análise da evolução da aprendizagem e ajustes no planejamento.</li>
+            <li>Use fatos observáveis, ações pedagógicas e impactos no percurso formativo.</li>
+            <li>Inclua recursos, estratégias, atividades, devolutivas e evidências de aprendizagem sempre que forem relevantes.</li>
+            <li>Mantenha o feedback no campo pedagógico: desempenho, aprendizagem e postura profissional no ambiente educativo.</li>
+            <li>Diferencie recuperação, feedback e observação docente antes de registrar.</li>
           </ul>
         </div>
         <div class="modal-footer">
@@ -539,14 +1246,25 @@ Encaminhamentos ou continuidade da próxima aula: aplicação da Curva ABC em de
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    const promptText = document.getElementById("promptText");
-    const inputText = document.getElementById("inputText");
-    const fullText = document.getElementById("fullText");
-    const copyToast = new bootstrap.Toast(document.getElementById("copyToast"), { delay: 2600 });
+    const copyToastElement = document.getElementById("copyToast");
+    const copyToast = window.bootstrap ? new bootstrap.Toast(copyToastElement, { delay: 2600 }) : null;
     const copyToastBody = document.getElementById("copyToastBody");
 
-    function atualizarPacoteCompleto() {
-      fullText.value = `${promptText.value.trim()}\n\n---\n\nEXEMPLO DE INPUT PARA TESTE:\n\n${inputText.value.trim()}`;
+    function montarPacote(promptId, inputId) {
+      const prompt = document.getElementById(promptId).value.trim();
+      const input = document.getElementById(inputId).value.trim();
+      return `${prompt}\n\n---\n\nINPUT DE TESTE:\n\n${input}`;
+    }
+
+    function atualizarPacote(targetId, promptId, inputId) {
+      const pacote = document.getElementById(targetId);
+      pacote.value = montarPacote(promptId, inputId);
+    }
+
+    function atualizarTodosPacotes() {
+      document.querySelectorAll(".btn-package, .btn-select").forEach(botao => {
+        atualizarPacote(botao.dataset.target, botao.dataset.prompt, botao.dataset.input);
+      });
     }
 
     function mostrarStatus(id, mensagem) {
@@ -556,22 +1274,26 @@ Encaminhamentos ou continuidade da próxima aula: aplicação da Curva ABC em de
         setTimeout(() => status.textContent = "", 3200);
       }
       copyToastBody.textContent = mensagem;
-      copyToast.show();
+      if (copyToast) {
+        copyToast.show();
+      }
     }
 
-    async function copiarTexto(id) {
+    async function copiarTexto(id, mensagem = "✅ Texto copiado! Agora é só colar na IA.") {
       const elemento = document.getElementById(id);
       const texto = elemento.value;
 
       try {
         await navigator.clipboard.writeText(texto);
-        mostrarStatus(id, "✅ Texto copiado! Agora é só colar na IA.");
+        mostrarStatus(id, mensagem);
       } catch (erro) {
         elemento.removeAttribute("readonly");
         elemento.focus();
         elemento.select();
         document.execCommand("copy");
-        if (id === "fullText") elemento.setAttribute("readonly", "readonly");
+        if (elemento.classList.contains("package-text")) {
+          elemento.setAttribute("readonly", "readonly");
+        }
         mostrarStatus(id, "✅ Texto selecionado e copiado pelo modo compatível.");
       }
     }
@@ -580,22 +1302,28 @@ Encaminhamentos ou continuidade da próxima aula: aplicação da Curva ABC em de
       botao.addEventListener("click", () => copiarTexto(botao.dataset.target));
     });
 
-    document.getElementById("copyAllBtn").addEventListener("click", () => {
-      atualizarPacoteCompleto();
-      copiarTexto("fullText");
+    document.querySelectorAll(".btn-package").forEach(botao => {
+      botao.addEventListener("click", () => {
+        atualizarPacote(botao.dataset.target, botao.dataset.prompt, botao.dataset.input);
+        copiarTexto(botao.dataset.target, "🤖 Pacote completo copiado!");
+      });
     });
 
-    document.getElementById("selectAllBtn").addEventListener("click", () => {
-      atualizarPacoteCompleto();
-      fullText.focus();
-      fullText.select();
-      mostrarStatus("fullText", "🖱️ Pacote selecionado. Use Ctrl+C, se necessário.");
+    document.querySelectorAll(".btn-select").forEach(botao => {
+      botao.addEventListener("click", () => {
+        atualizarPacote(botao.dataset.target, botao.dataset.prompt, botao.dataset.input);
+        const pacote = document.getElementById(botao.dataset.target);
+        pacote.focus();
+        pacote.select();
+        mostrarStatus(botao.dataset.target, "🖱️ Pacote selecionado. Use Ctrl+C, se necessário.");
+      });
     });
 
-    promptText.addEventListener("input", atualizarPacoteCompleto);
-    inputText.addEventListener("input", atualizarPacoteCompleto);
+    document.querySelectorAll("textarea").forEach(textarea => {
+      textarea.addEventListener("input", atualizarTodosPacotes);
+    });
 
-    atualizarPacoteCompleto();
+    atualizarTodosPacotes();
   </script>
 </body>
 </html>
